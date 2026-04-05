@@ -68,7 +68,7 @@ group :test do
 end
 
 gem "devise", "~> 5.0"
-gem "prawn", "~> 2.4"
+gem "prawn", "~> 2.5"
 gem "docx", "~> 0.10.0"
 gem "openai", "~> 0.57.0"
 gem "dotenv-rails", "~> 3.2"

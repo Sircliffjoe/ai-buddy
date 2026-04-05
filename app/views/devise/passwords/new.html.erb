@@ -1,0 +1,41 @@
+<div class="rb-auth-wrapper">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-5 col-lg-4">
+        <div class="rb-auth-card card border-0 shadow-lg rounded-4 overflow-hidden">
+          <div class="rb-auth-header text-center py-4">
+            <div class="mb-2">
+              <div class="bg-white bg-opacity-25 rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 56px; height: 56px;">
+                <i class="bi bi-key text-white fs-3"></i>
+              </div>
+            </div>
+            <h4 class="text-white fw-bold mb-1">Forgot Password?</h4>
+            <p class="text-white-50 mb-0 small">We'll send you reset instructions</p>
+          </div>
+
+          <div class="card-body p-4">
+            <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post, class: "rb-auth-form" }) do |f| %>
+              <div class="mb-4">
+                <label for="user_email" class="form-label fw-semibold small text-muted">
+                  <i class="bi bi-envelope me-1"></i> Email Address
+                </label>
+                <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "form-control form-control-lg rounded-3 border-light", placeholder: "you@example.com", id: "user_email" %>
+              </div>
+
+              <div class="d-grid mb-3">
+                <%= f.submit "Send Reset Instructions", class: "btn btn-primary btn-lg rounded-pill fw-semibold" %>
+              </div>
+            <% end %>
+
+            <div class="text-center">
+              <p class="small text-muted mb-0">
+                Remember your password? 
+                <%= link_to "Sign in", new_session_path(resource_name), class: "text-primary fw-semibold text-decoration-none" %>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

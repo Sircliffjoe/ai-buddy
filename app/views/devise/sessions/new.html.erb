@@ -1,0 +1,60 @@
+<div class="rb-auth-wrapper">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-5 col-lg-4">
+        <div class="rb-auth-card card border-0 shadow-lg rounded-4 overflow-hidden">
+          <div class="rb-auth-header text-center py-4">
+            <div class="mb-2">
+              <div class="bg-white bg-opacity-25 rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 56px; height: 56px;">
+                <i class="bi bi-brain text-white fs-3"></i>
+              </div>
+            </div>
+            <h4 class="text-white fw-bold mb-1">Welcome Back</h4>
+            <p class="text-white-50 mb-0 small">Sign in to continue your research</p>
+          </div>
+
+          <div class="card-body p-4">
+            <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "rb-auth-form" }) do |f| %>
+              <div class="mb-3">
+                <label for="user_email" class="form-label fw-semibold small text-muted">
+                  <i class="bi bi-envelope me-1"></i> Email Address
+                </label>
+                <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "form-control form-control-lg rounded-3 border-light", placeholder: "you@example.com", id: "user_email" %>
+              </div>
+
+              <div class="mb-3">
+                <label for="user_password" class="form-label fw-semibold small text-muted">
+                  <i class="bi bi-lock me-1"></i> Password
+                </label>
+                <%= f.password_field :password, autocomplete: "current-password", class: "form-control form-control-lg rounded-3 border-light", placeholder: "••••••••", id: "user_password" %>
+              </div>
+
+              <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="form-check">
+                  <%= f.check_box :remember_me, class: "form-check-input", id: "remember_me" %>
+                  <label class="form-check-label small text-muted" for="remember_me">Remember me</label>
+                </div>
+                <% if devise_mapping.recoverable? %>
+                  <%= link_to "Forgot password?", new_password_path(resource_name), class: "small text-primary text-decoration-none fw-semibold" %>
+                <% end %>
+              </div>
+
+              <div class="d-grid mb-3">
+                <%= f.submit "Sign In", class: "btn btn-primary btn-lg rounded-pill fw-semibold" %>
+              </div>
+            <% end %>
+
+            <div class="text-center">
+              <% if devise_mapping.registerable? %>
+                <p class="small text-muted mb-0">
+                  Don't have an account? 
+                  <%= link_to "Create one", new_registration_path(resource_name), class: "text-primary fw-semibold text-decoration-none" %>
+                </p>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

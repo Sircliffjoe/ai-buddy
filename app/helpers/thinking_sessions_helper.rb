@@ -1,0 +1,2 @@
+module ThinkingSessionsHelper
+end

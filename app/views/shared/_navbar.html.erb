@@ -1,0 +1,62 @@
+
+<div class="bg-dark py-2 border-bottom sticky-top shadow-sm">
+  <nav class="navbar navbar-expand-lg navbar-dark container">
+    <div class="container-fluid">
+      <%= link_to (user_signed_in? ? dashboard_path : root_path), class: "navbar-brand fw-bold d-flex align-items-center" do %>
+        <div class="bg-primary p-2 rounded-3 me-2 d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">
+          <i class="bi bi-brain fs-6"></i>
+        </div>
+        <span>ResearchBuddy</span>
+      <% end %>
+      
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#userNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="userNav">
+        <% if user_signed_in? %>
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <%= link_to "Dashboard", dashboard_path, class: "nav-link #{'active fw-semibold' if controller_name == 'dashboard'}" %>
+            </li>
+            <li class="nav-item">
+              <%= link_to "History", research_sessions_path, class: "nav-link #{'active fw-semibold' if controller_name == 'research_sessions' && action_name == 'index'}" %>
+            </li>
+            <li class="nav-item">
+              <%= link_to "Explain", explanations_path, class: "nav-link #{'active fw-semibold' if controller_name == 'explanations'}" %>
+            </li>
+            <li class="nav-item">
+              <%= link_to "Think Mode", thinking_sessions_path, class: "nav-link #{'active fw-semibold' if controller_name == 'thinking_sessions'}" %>
+            </li>
+          </ul>
+        <% else %>
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0"></ul>
+        <% end %>
+
+        <div class="navbar-nav align-items-center">
+          <% if user_signed_in? %>
+            <div class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
+                <div class="bg-primary bg-opacity-75 rounded-circle text-white d-flex align-items-center justify-content-center me-2" style="width: 32px; height: 32px; font-size: 0.8rem;">
+                  <%= current_user.name.first.upcase %>
+                </div>
+                <span><%= current_user.name %></span>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
+                <li><%= link_to "Settings", edit_user_registration_path, class: "dropdown-item" %></li>
+                <% if current_user.admin? || current_user.teacher? %>
+                  <li><%= link_to "Admin Dashboard", admin_root_path, class: "dropdown-item text-primary fw-semibold" %></li>
+                <% end %>
+                <li><hr class="dropdown-divider"></li>
+                <li><%= button_to "Sign Out", destroy_user_session_path, method: :delete, class: "dropdown-item text-danger" %></li>
+              </ul>
+            </div>
+          <% else %>
+            <%= link_to "Sign In", new_user_session_path, class: "btn btn-outline-light btn-sm me-2 rounded-pill px-3" %>
+            <%= link_to "Sign Up", new_user_registration_path, class: "btn btn-primary btn-sm rounded-pill px-3" %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </nav>
+</div>

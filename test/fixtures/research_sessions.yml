@@ -1,0 +1,25 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  topic: MyString
+  user_goal: MyText
+  context: MyText
+  user_type: MyString
+  skill_level: MyString
+  understanding_level: MyString
+  experience_level: MyString
+  output_format: MyString
+  tone: MyString
+  user: one
+
+two:
+  topic: MyString
+  user_goal: MyText
+  context: MyText
+  user_type: MyString
+  skill_level: MyString
+  understanding_level: MyString
+  experience_level: MyString
+  output_format: MyString
+  tone: MyString
+  user: two

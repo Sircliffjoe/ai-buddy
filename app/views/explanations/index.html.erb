@@ -1,0 +1,66 @@
+<div class="container py-5">
+  <div class="row g-4 justify-content-center">
+    <div class="col-lg-10">
+      <div class="text-center mb-5">
+        <h1 class="fw-bold display-5">Explanation Layer</h1>
+        <p class="text-muted lead">Paste any complex text below, and I'll break it down for you.</p>
+      </div>
+
+      <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-5">
+        <div class="card-body p-0">
+          <%= form_with(model: @new_request, url: explanations_path, local: true) do |f| %>
+            <div class="p-4 bg-light border-bottom">
+              <%= f.label :source_text, "Complex Source Text", class: "form-label fw-bold small text-uppercase text-muted mb-3" %>
+              <%= f.text_area :source_text, class: "form-control border-0 rounded-3 shadow-none p-3", rows: 6, placeholder: "Paste that hard-to-understand paragraph here...", required: true, style: "font-size: 1.1rem; background: transparent;" %>
+            </div>
+            <div class="p-4 d-flex justify-content-between align-items-center bg-white">
+              <div class="text-muted small">
+                <i class="bi bi-info-circle me-1"></i> I'll provide a simple explanation, ELI5, and key concepts.
+              </div>
+              <%= f.submit "Explain it Simply", class: "btn btn-primary rounded-pill px-5 fw-bold shadow-sm" %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+
+      <div id="explanation_result_container">
+        <%# Results appear here via Turbo Stream %>
+      </div>
+
+      <div class="mt-5">
+        <h4 class="fw-bold mb-4">Saved Explanations</h4>
+        <div class="row g-4">
+          <% if @requests.any? %>
+            <% @requests.each do |req| %>
+              <div class="col-md-6">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                  <div class="card-body p-4">
+                    <p class="small text-muted mb-2"><%= time_ago_in_words(req.created_at) %> ago</p>
+                    <p class="small fw-semibold text-dark mb-0 truncate-3">
+                      "<%= req.source_text %>"
+                    </p>
+                    <hr class="my-3">
+                    <div class="prose small">
+                      <%= truncate(req.ai_explanation, length: 150) %>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            <% end %>
+          <% else %>
+            <div class="col-12 text-center py-5 text-muted small">No explanations saved yet.</div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .truncate-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>

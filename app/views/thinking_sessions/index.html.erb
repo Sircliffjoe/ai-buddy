@@ -1,0 +1,59 @@
+<div class="container py-5">
+  <div class="row g-4">
+    <div class="col-lg-5">
+      <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
+        <div class="card-header bg-primary text-white p-4">
+          <h4 class="fw-bold mb-1"><i class="bi bi-lightbulb me-2"></i>Think With AI</h4>
+          <p class="mb-0 opacity-75 small">I'll be your thinking partner, asking questions instead of just giving answers.</p>
+        </div>
+        <div class="card-body p-4">
+          <%= form_with(model: @new_session, local: true) do |f| %>
+            <div class="mb-3">
+              <%= f.label :topic, "What topic are you thinking about?", class: "form-label fw-bold small text-uppercase text-muted" %>
+              <%= f.text_field :topic, class: "form-control rounded-3", placeholder: "e.g. Sustainable energy solutions", required: true %>
+            </div>
+            <div class="mb-4">
+              <%= f.label :thinking_prompt, "Explain your initial thoughts or questions", class: "form-label fw-bold small text-uppercase text-muted" %>
+              <%= f.text_area :thinking_prompt, class: "form-control rounded-3", rows: 5, placeholder: "I have this idea that solar panels could be combined with...", required: true %>
+            </div>
+            <%= f.submit "Brainstorm with AI", class: "btn btn-primary w-100 rounded-pill py-2 fw-bold shadow-sm" %>
+          <% end %>
+        </div>
+      </div>
+
+      <h5 class="fw-bold mb-3 px-2">History</h5>
+      <div class="list-group list-group-flush rounded-4 overflow-hidden shadow-sm">
+        <% if @sessions.any? %>
+          <% @sessions.each do |session| %>
+            <div class="list-group-item p-3 border-0 border-bottom">
+              <p class="small text-muted mb-1"><%= time_ago_in_words(session.created_at) %> ago</p>
+              <h6 class="fw-bold mb-1"><%= session.topic.truncate(50) %></h6>
+              <p class="small text-muted text-truncate mb-0"><%= session.thinking_prompt %></p>
+            </div>
+          <% end %>
+        <% else %>
+          <div class="list-group-item p-4 text-center text-muted small">No sessions yet.</div>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="col-lg-7">
+      <div id="ai_response_container">
+        <div class="card border-0 shadow-sm rounded-4 min-vh-75 d-flex align-items-center justify-content-center p-5 text-center text-muted" style="background: #f8f9fa; border: 2px dashed #dee2e6 !important;">
+          <div>
+            <div class="bg-white p-4 d-inline-block rounded-circle mb-3 shadow-sm">
+              <i class="bi bi-chat-dots fs-1 text-primary"></i>
+            </div>
+            <h4>Your Brainstorming Results</h4>
+            <p>Start a session on the left and I'll generate some guiding questions and ideas for you here.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .min-vh-75 { min-height: 75vh; }
+  .prose h1, .prose h2, .prose h3 { font-size: 1.25rem; font-weight: 700; margin-top: 1.5rem; }
+</style>

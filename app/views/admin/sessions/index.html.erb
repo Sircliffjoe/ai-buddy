@@ -1,0 +1,47 @@
+<div class="mb-5">
+  <h2 class="fw-bold">Student Research Sessions</h2>
+  <p class="text-muted">Total sessions ongoing: <%= @sessions.count %></p>
+</div>
+
+<div class="card border-0 shadow-sm rounded-4">
+  <div class="card-body p-4">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead class="bg-light fs-7 text-uppercase text-muted">
+          <tr>
+            <th>Student</th>
+            <th>Topic</th>
+            <th>Status</th>
+            <th>Last Updated</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @sessions.each do |session| %>
+            <tr>
+              <td>
+                <div class="fw-bold text-dark"><%= session.user.name %></div>
+                <div class="small text-muted"><%= session.user.email %></div>
+              </td>
+              <td>
+                <div class="fw-bold"><%= session.topic.truncate(50) %></div>
+                <div class="small text-muted"><%= session.user_goal.truncate(40) %></div>
+              </td>
+              <td>
+                <span class="badge rounded-pill bg-<%= (session.research_steps.count == 4) ? 'success' : 'primary' %> bg-opacity-10 text-<%= (session.research_steps.count == 4) ? 'success' : 'primary' %>">
+                   <%= session.research_steps.count %>/4 Steps
+                </span>
+              </td>
+              <td class="small text-muted">
+                <%= time_ago_in_words(session.updated_at) %> ago
+              </td>
+              <td>
+                <%= link_to "Review", admin_session_path(session), class: "btn btn-sm btn-primary rounded-pill px-3" %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

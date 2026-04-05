@@ -1,0 +1,136 @@
+<%# Dashboard Index %>
+<div class="container py-5">
+  <div class="row mb-4">
+    <div class="col-md-8">
+      <h1 class="display-5 fw-bold">Welcome back, <%= current_user.name %>!</h1>
+      <p class="text-muted lead">Ready to dive back into your research?</p>
+    </div>
+    <div class="col-md-4 text-md-end align-self-center">
+      <%= link_to new_research_session_path, class: "btn btn-primary btn-lg rounded-pill px-4 shadow" do %>
+        <i class="bi bi-plus-lg me-2"></i>New Research
+      <% end %>
+    </div>
+  </div>
+
+  <%# Stats Row %>
+  <div class="row g-4 mb-5">
+    <% [
+      { label: "Research Sessions", count: @stats[:sessions_count], icon: "book", color: "primary" },
+      { label: "Steps Completed", count: @stats[:steps_completed], icon: "check-circle", color: "success" },
+      { label: "Reports Generated", count: @stats[:reports_built], icon: "file-earmark-text", color: "info" }
+    ].each do |stat| %>
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden">
+          <div class="card-body p-4">
+            <div class="d-flex align-items-center mb-3">
+              <div class="bg-<%= stat[:color] %> bg-opacity-10 p-3 rounded-3 me-3">
+                <i class="bi bi-<%= stat[:icon] %> text-<%= stat[:color] %> fs-3"></i>
+              </div>
+              <div>
+                <h6 class="text-muted mb-1"><%= stat[:label] %></h6>
+                <h3 class="fw-bold mb-0"><%= stat[:count] %></h3>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="row g-4">
+    <%# Recent Sessions %>
+    <div class="col-lg-8">
+      <div class="card border-0 shadow-sm rounded-4 h-100">
+        <div class="card-header bg-transparent border-0 p-4 pb-0">
+          <div class="d-flex justify-content-between align-items-center">
+            <h4 class="fw-bold mb-0">Recent Research</h4>
+            <%= link_to "View All", research_sessions_path, class: "text-primary text-decoration-none" %>
+          </div>
+        </div>
+        <div class="card-body p-4">
+          <% if @recent_sessions.any? %>
+            <div class="list-group list-group-flush">
+              <% @recent_sessions.each do |session| %>
+                <div class="list-group-item px-0 py-3 border-0 border-bottom">
+                  <div class="d-flex w-100 justify-content-between align-items-center">
+                    <div>
+                      <%= link_to session.topic, research_session_path(session), class: "h6 fw-bold text-dark text-decoration-none mb-1 d-block" %>
+                      <small class="text-muted">
+                        <span class="badge bg-light text-dark border me-2"><%= session.output_format %></span>
+                        Updated <%= time_ago_in_words(session.updated_at) %> ago
+                      </small>
+                    </div>
+                    <div class="text-end">
+                      <span class="badge rounded-pill bg-primary bg-opacity-10 text-primary">
+                        <%= session.research_steps.count %>/4 Steps
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              <% end %>
+            </div>
+          <% else %>
+            <div class="text-center py-5">
+              <div class="mb-3">
+                <i class="bi bi-journal-x fs-1 text-muted"></i>
+              </div>
+              <p class="text-muted">No research sessions yet. Start your first one!</p>
+              <%= link_to "Get Started", new_research_session_path, class: "btn btn-outline-primary" %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+
+    <%# Recent Activity Sidebar %>
+    <div class="col-lg-4">
+      <div class="row g-4">
+        <%# Thinking Sidebar %>
+        <div class="col-12">
+          <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body p-4">
+              <h5 class="fw-bold mb-3">Thinking Partner</h5>
+              <% if @recent_thinking.any? %>
+                <% @recent_thinking.each do |think| %>
+                  <div class="mb-3 pb-3 border-bottom last-child-noborder">
+                    <p class="small text-muted mb-1"><%= time_ago_in_words(think.created_at) %> ago</p>
+                    <%= link_to think.topic.truncate(40), thinking_sessions_path, class: "text-dark text-decoration-none fw-semibold d-block mb-1" %>
+                  </div>
+                <% end %>
+              <% else %>
+                <p class="text-muted small">No thinking sessions yet.</p>
+              <% end %>
+              <%= link_to "New Session", thinking_sessions_path, class: "btn btn-sm btn-light w-100 rounded-pill" %>
+            </div>
+          </div>
+        </div>
+
+        <%# Explanation Sidebar %>
+        <div class="col-12">
+          <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body p-4">
+              <h5 class="fw-bold mb-3">Recent Explanations</h5>
+              <% if @recent_explanations.any? %>
+                <% @recent_explanations.each do |explain| %>
+                  <div class="mb-3 pb-3 border-bottom last-child-noborder">
+                    <p class="small text-muted mb-1"><%= time_ago_in_words(explain.created_at) %> ago</p>
+                    <p class="small text-dark mb-0"><%= explain.source_text.truncate(60) %></p>
+                  </div>
+                <% end %>
+              <% else %>
+                <p class="text-muted small">No explanations requested yet.</p>
+              <% end %>
+              <%= link_to "Brainstorm", explanations_path, class: "btn btn-sm btn-light w-100 rounded-pill" %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .last-child-noborder:last-child {
+    border-bottom: 0 !important;
+  }
+</style>

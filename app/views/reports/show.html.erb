@@ -1,0 +1,61 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-10 col-xl-8">
+      <div class="card border-0 shadow-sm rounded-4 overflow-hidden min-vh-75">
+        <div class="card-header bg-white border-0 p-4 pb-0">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <%= link_to research_session_path(@session), class: "btn btn-link text-muted p-0 text-decoration-none" do %>
+              <i class="bi bi-arrow-left me-1"></i> Back to Research
+            <% end %>
+            <div class="d-flex gap-2">
+              <% if @report %>
+                <%= link_to download_pdf_research_session_report_path(@session), class: "btn btn-outline-secondary btn-sm rounded-pill px-3" do %>
+                  <i class="bi bi-file-pdf me-1"></i> PDF
+                <% end %>
+                <%= link_to download_docx_research_session_report_path(@session), class: "btn btn-outline-secondary btn-sm rounded-pill px-3" do %>
+                  <i class="bi bi-file-word me-1"></i> DOCX
+                <% end %>
+              <% end %>
+            </div>
+          </div>
+          <h2 class="fw-bold mb-1">Final Research Report</h2>
+          <p class="text-muted"><%= @session.topic %> • <span class="badge bg-light text-dark border"><%= @session.output_format %></span></p>
+          <hr class="mt-4 mb-0">
+        </div>
+
+        <div class="card-body p-4 pt-4">
+          <div id="report_content_container">
+            <% if @report %>
+              <div class="prose">
+                <%= simple_format @report.report_content %>
+              </div>
+            <% else %>
+              <div class="text-center py-5">
+                <div class="bg-light p-4 d-inline-block rounded-circle mb-4 shadow-sm">
+                  <i class="bi bi-file-earmark-medical fs-1 text-primary"></i>
+                </div>
+                <h3>Generate Your Final Report</h3>
+                <p class="text-muted px-lg-5">I'll combine all your research steps into a polished <%= @session.output_format.downcase %>.</p>
+                
+                <%= form_with(url: research_session_report_path(@session), local: true, class: "mt-4 px-lg-5") do |f| %>
+                  <div class="mb-4">
+                    <%= f.label :report_notes, "Any last minute notes or instructions?", class: "form-label fw-bold small text-uppercase text-muted d-block text-start" %>
+                    <%= f.text_area :report_notes, class: "form-control rounded-3", rows: 2, placeholder: "e.g. Include a bibliography style list at the end." %>
+                  </div>
+                  <%= f.submit "Build Report Now", class: "btn btn-primary btn-lg rounded-pill px-5 fw-bold shadow-sm" %>
+                <% end %>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .min-vh-75 { min-height: 75vh; }
+  .prose { font-size: 1.1rem; line-height: 1.8; color: #1a202c; }
+  .prose h1, .prose h2, .prose h3 { margin-top: 2.5rem; margin-bottom: 1.25rem; }
+  .prose p { margin-bottom: 1.5rem; }
+</style>

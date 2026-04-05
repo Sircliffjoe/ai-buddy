@@ -1,0 +1,63 @@
+<div class="row justify-content-center py-5">
+  <div class="col-lg-8 col-xl-6">
+    <div class="card border-0 shadow rounded-4 overflow-hidden">
+      <div class="card-header bg-primary text-white p-4">
+        <h3 class="fw-bold mb-1">New Research Journey</h3>
+        <p class="mb-0 opacity-75">Tell me what you'd like to explore today.</p>
+      </div>
+      
+      <div class="card-body p-4 p-md-5">
+        <%= form_with(model: @session, local: true, class: "needs-validation") do |f| %>
+          <div class="mb-4">
+            <%= f.label :topic, "What is your research topic?", class: "form-label fw-bold" %>
+            <%= f.text_field :topic, class: "form-control form-control-lg rounded-3", placeholder: "e.g. The impact of AI on modern education", required: true %>
+            <div class="form-text">Choose a specific topic for better results.</div>
+          </div>
+
+          <div class="mb-4">
+            <%= f.label :user_goal, "What is your goal for this research?", class: "form-label fw-bold" %>
+            <%= f.text_area :user_goal, class: "form-control rounded-3", rows: 3, placeholder: "e.g. To write a 500-word essay for my class.", required: true %>
+          </div>
+
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <%= f.label :skill_level, "Your Skill Level", class: "form-label fw-bold" %>
+              <%= f.select :skill_level, ["Beginner", "Intermediate", "Advanced"], {}, class: "form-select rounded-3" %>
+            </div>
+            <div class="col-md-6">
+              <%= f.label :user_type, "User Type", class: "form-label fw-bold" %>
+              <%= f.select :user_type, ["Secondary Student", "University Student", "General Learner"], {}, class: "form-select rounded-3" %>
+            </div>
+          </div>
+
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <%= f.label :output_format, "Output Format", class: "form-label fw-bold" %>
+              <%= f.select :output_format, ["Essay", "Report", "Assignment", "Summary"], {}, class: "form-select rounded-3" %>
+            </div>
+            <div class="col-md-6">
+              <%= f.label :tone, "Desired Tone", class: "form-label fw-bold" %>
+              <%= f.select :tone, ["Academic", "Conversational", "Professional", "Simple"], {}, class: "form-select rounded-3" %>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <%= f.label :context, "Extra Context (Optional)", class: "form-label fw-bold" %>
+            <%= f.text_area :context, class: "form-control rounded-3", rows: 2, placeholder: "Any specific instructions or keywords to include?" %>
+          </div>
+
+          <div class="mb-4">
+            <%= f.label :assignment_brief, "Upload Assignment Brief (Optional)", class: "form-label fw-bold" %>
+            <%= f.file_field :assignment_brief, class: "form-control rounded-3" %>
+            <div class="form-text">PDF or Word documents accepted.</div>
+          </div>
+
+          <div class="d-grid gap-2">
+            <%= f.submit "Start Researching", class: "btn btn-primary btn-lg rounded-pill py-3 shadow-sm fw-bold" %>
+            <%= link_to "Cancel", root_path, class: "btn btn-link text-muted text-decoration-none" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

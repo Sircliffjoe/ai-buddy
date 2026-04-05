@@ -1,0 +1,92 @@
+<div class="mb-5 d-flex justify-content-between align-items-center">
+  <div>
+    <h2 class="fw-bold"><%= @session.user.name %>'s Research</h2>
+    <p class="text-muted"><%= @session.topic %> • Started <%= @session.created_at.strftime("%B %d, %Y") %></p>
+  </div>
+  <%= link_to admin_sessions_path, class: "btn btn-outline-secondary btn-sm" do %>
+    <i class="bi bi-arrow-left me-1"></i> All Sessions
+  <% end %>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    <% ["understand", "outline", "expand", "review"].each_with_index do |step_name, idx| %>
+      <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden">
+        <div class="card-header bg-light p-4 d-flex justify-content-between align-items-center">
+          <h5 class="fw-bold mb-0"><%= idx + 1 %>. <%= step_name.titleize %></h5>
+          <% if @steps[step_name].present? %>
+            <span class="badge bg-success bg-opacity-10 text-success border-success border-opacity-25 px-3">Completed</span>
+          <% else %>
+            <span class="badge bg-light text-muted border px-3">Not started</span>
+          <% end %>
+        </div>
+        <div class="card-body p-4">
+          <% if @steps[step_name].present? %>
+            <div class="bg-white p-3 rounded-3 border">
+              <%= simple_format @steps[step_name].content %>
+            </div>
+          <% else %>
+            <p class="text-muted italic small mb-0">No entries yet for this step.</p>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+
+    <% if @session.generated_report.present? %>
+      <div class="card border-primary border-opacity-25 shadow-sm rounded-4 mb-4">
+        <div class="card-header bg-primary text-white p-4">
+          <h5 class="fw-bold mb-0">Final Report</h5>
+        </div>
+        <div class="card-body p-4">
+          <div class="bg-white p-3 rounded-3 border">
+            <%= simple_format @session.generated_report.report_content %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card border-0 shadow rounded-4 sticky-top" style="top: 2rem;">
+      <div class="card-body p-4">
+        <h5 class="fw-bold mb-3">Student Context</h5>
+        <div class="mb-4">
+          <div class="small fw-bold text-muted text-uppercase mb-2">Research Goal</div>
+          <p class="bg-light p-3 rounded-3 small"><%= @session.user_goal %></p>
+        </div>
+        
+        <div class="mb-4">
+          <div class="small fw-bold text-muted text-uppercase mb-2">Profile</div>
+          <div class="d-flex flex-wrap gap-2">
+            <span class="badge bg-light text-dark border fw-normal"><%= @session.skill_level %></span>
+            <span class="badge bg-light text-dark border fw-normal"><%= @session.user_type %></span>
+            <span class="badge bg-light text-dark border fw-normal"><%= @session.tone %> Tone</span>
+          </div>
+        </div>
+
+        <hr class="my-4">
+
+        <h5 class="fw-bold mb-3">Add Feedback</h5>
+        <%= form_with(model: [:admin, @session, @feedback], local: true) do |f| %>
+          <div class="mb-3">
+            <%= f.text_area :content, class: "form-control rounded-3", rows: 4, placeholder: "Great progress, keep it up!", required: true %>
+          </div>
+          <%= f.submit "Send to Student", class: "btn btn-primary w-100 rounded-pill fw-bold" %>
+        <% end %>
+
+        <% if @session.feedbacks.count > 1 %>
+          <div class="mt-4">
+            <h6 class="fw-bold small text-uppercase text-muted mb-3">Previous Feedback</h6>
+            <% @session.feedbacks.each do |feedback| %>
+              <% next if feedback.new_record? %>
+              <div class="bg-light p-3 rounded-3 small mb-2 border-start border-primary border-4">
+                <%= feedback.content %>
+                <div class="text-end small opacity-50 mt-1"><%= time_ago_in_words(feedback.created_at) %> ago</div>
+              </div>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

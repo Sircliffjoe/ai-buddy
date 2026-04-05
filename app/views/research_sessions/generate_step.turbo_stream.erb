@@ -1,0 +1,20 @@
+<%= turbo_stream.update "research_step_content" do %>
+  <div class="mb-4 d-flex justify-content-between align-items-center animate__animated animate__fadeIn">
+    <h4 class="fw-bold mb-0">Step: <%= params[:step_name].titleize %></h4>
+    <%= button_to generate_step_research_session_path(@session, step_name: params[:step_name]), 
+                  class: "btn btn-outline-primary d-flex align-items-center rounded-pill px-4", 
+                  method: :post,
+                  data: { turbo: true } do %>
+      <i class="bi bi-magic me-2"></i>Regenerate
+    <% end %>
+  </div>
+
+  <div id="step_content_display" class="bg-white p-4 rounded-4 shadow-sm border prose animate__animated animate__fadeIn">
+    <%= simple_format @content %>
+  </div>
+<% end %>
+
+<%# Update sidebar badge if it was empty before %>
+<%= turbo_stream.replace "sidebar_step_#{params[:step_name]}" do %>
+  <%# We would normally label the sidebar links with IDs for this %>
+<% end %>

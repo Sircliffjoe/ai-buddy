@@ -1,0 +1,53 @@
+<div class="rb-auth-wrapper">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-5 col-lg-4">
+        <div class="rb-auth-card card border-0 shadow-lg rounded-4 overflow-hidden">
+          <div class="rb-auth-header text-center py-4">
+            <div class="mb-2">
+              <div class="bg-white bg-opacity-25 rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 56px; height: 56px;">
+                <i class="bi bi-shield-check text-white fs-3"></i>
+              </div>
+            </div>
+            <h4 class="text-white fw-bold mb-1">Set New Password</h4>
+            <p class="text-white-50 mb-0 small">Choose a strong, secure password</p>
+          </div>
+
+          <div class="card-body p-4">
+            <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :put, class: "rb-auth-form" }) do |f| %>
+              <%= f.hidden_field :reset_password_token %>
+
+              <div class="mb-3">
+                <label for="user_password" class="form-label fw-semibold small text-muted">
+                  <i class="bi bi-lock me-1"></i> New Password
+                </label>
+                <%= f.password_field :password, autofocus: true, autocomplete: "new-password", class: "form-control form-control-lg rounded-3 border-light", placeholder: "Min. 6 characters", id: "user_password" %>
+                <% if @minimum_password_length %>
+                  <div class="form-text"><small><%= @minimum_password_length %> characters minimum</small></div>
+                <% end %>
+              </div>
+
+              <div class="mb-4">
+                <label for="user_password_confirmation" class="form-label fw-semibold small text-muted">
+                  <i class="bi bi-lock-fill me-1"></i> Confirm Password
+                </label>
+                <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "form-control form-control-lg rounded-3 border-light", placeholder: "••••••••", id: "user_password_confirmation" %>
+              </div>
+
+              <div class="d-grid mb-3">
+                <%= f.submit "Reset Password", class: "btn btn-primary btn-lg rounded-pill fw-semibold" %>
+              </div>
+            <% end %>
+
+            <div class="text-center">
+              <p class="small text-muted mb-0">
+                Back to 
+                <%= link_to "Sign in", new_session_path(resource_name), class: "text-primary fw-semibold text-decoration-none" %>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
